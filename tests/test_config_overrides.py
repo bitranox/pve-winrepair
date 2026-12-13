@@ -183,6 +183,20 @@ def test_coerce_value_empty_string() -> None:
 
 
 @pytest.mark.os_agnostic
+@pytest.mark.parametrize("raw", ["NaN", "Infinity", "-Infinity", "1e400", "[1, 1e400]", '{"a": -1e400}'])
+def test_coerce_value_keeps_a_non_finite_number_as_text(raw: str) -> None:
+    """A value that would parse to NaN or infinity stays the string the user typed."""
+    assert coerce_value(raw) == raw
+
+
+@pytest.mark.os_agnostic
+def test_coerce_value_keeps_a_lone_surrogate_as_text() -> None:
+    """An argv byte that is not UTF-8 reaches Python as a lone surrogate and stays text."""
+    raw = "a" + chr(0xDCFF) + "b"
+    assert coerce_value(raw) == raw
+
+
+@pytest.mark.os_agnostic
 def test_coerce_value_negative_number() -> None:
     """Negative number coerces correctly."""
     assert coerce_value("-5") == -5
@@ -235,7 +249,7 @@ def test_parse_override_unicode_value() -> None:
 
 @pytest.mark.os_agnostic
 def test_parse_override_value_with_newline_json() -> None:
-    """JSON string with escaped newline is parsed by orjson as a real newline."""
+    """JSON string with escaped newline is parsed as JSON into a real newline."""
     result = parse_override('s.key="line1\\nline2"')
 
     assert result.value == "line1\nline2"

@@ -13,11 +13,11 @@ dependencies = [
     # reports every invalid setting; validate_config (config --profile's check) refuses what init() does.
     # From 8.0.0 an unknown key in the section, or in its payload_limits table, is refused too.
     # From 8.2.0 an unreachable Graylog is backed off from instead of stalling the log queue.
-    "lib_log_rich>=8.2.2",
+    "lib_log_rich>=8.3.1",
     "python-dotenv>=1.2.4",
-    "lib_layered_config>=8.1.0",
+    "lib_layered_config>=9.1.1",
     "pydantic>=2.14.3",
-    "orjson>=3.13.0",
+    "pydantic-core",  # JSON (ships with pydantic)
 ]
 license = { text = "MIT" }
 authors = [{ name = "bitranox", email = "bitranox@gmail.com" }]
@@ -76,7 +76,7 @@ dev = [
   "import-linter>=2.16",
   # Exact, not a floor: the guest tool's own PEP 723 header pins this version, and the tests and
   # pyright must see the pwshpy the packed tool runs with.
-  "pwshpy==1.12.2",
+  "pwshpy==1.17.0",
   "rtoml>=0.14.0",
   "httpx2>=2.16.0",
   # Transitive CVE pins

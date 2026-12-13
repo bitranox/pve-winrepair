@@ -6,6 +6,15 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
 
 ## [Unreleased]
 
+### Changed
+
+- `--set` values are read with pydantic-core instead of orjson. A value holding a byte that is not
+  valid UTF-8, `NaN`, `Infinity` or a number too large to be finite stays the text given, as
+  before.
+- The guest tool runs with `pwshpy==1.17.0` and `pydantic==2.14.4` (were 1.12.2 and 2.14.3), the
+  releases without orjson; `winrepair_guest.ps1` is repacked with them.
+- Runtime floors raised: `lib_log_rich>=8.3.1` and `lib_layered_config>=9.1.1`.
+
 ## [3.0.2] - 2026-11-18
 
 ### Changed
