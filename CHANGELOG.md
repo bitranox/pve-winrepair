@@ -6,6 +6,8 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-13
+
 ### Changed
 
 - `--set` values are read with pydantic-core instead of orjson. A value holding a byte that is not
