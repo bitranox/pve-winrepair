@@ -221,18 +221,18 @@ Run `lint-imports` to verify compliance.
 
 POSIX-conventional exit codes defined in `adapters/cli/exit_codes.py`:
 
-| Code | Name                | Usage                                                                                                                |
-|------|---------------------|----------------------------------------------------------------------------------------------------------------------|
-| 0    | `SUCCESS`           | Command completed successfully                                                                                       |
-| 1    | `GENERAL_ERROR`     | Unhandled exception, general failure                                                                                 |
-| 2    | `FILE_NOT_FOUND`    | File not found; also click's usage error             (bad option value, malformed `--set`, invalid `--profile` name) |
-| 13   | `PERMISSION_DENIED` | Cannot write to target directory                                                                                     |
-| 22   | `INVALID_ARGUMENT`  | Invalid CLI argument or section not found                                                                            |
-| 78   | `CONFIG_ERROR`      | Configuration missing, not loadable or invalid                                                                       |
-| 110  | `TIMEOUT`           | Operation timed out                                                                                                  |
-| 130  | `SIGNAL_INT`        | Interrupted (SIGINT/Ctrl+C)                                                                                          |
-| 141  | `BROKEN_PIPE`       | Output pipe closed                                                                                                   |
-| 143  | `SIGNAL_TERM`       | Terminated (SIGTERM)                                                                                                 |
+| Code | Name                | Usage                                                                                                                                     |
+|------|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| 0    | `SUCCESS`           | Command completed successfully                                                                                                            |
+| 1    | `GENERAL_ERROR`     | Refused, or the run failed (`repair`, `apply`); for the configuration commands, a general failure                                         |
+| 2    | `FILE_NOT_FOUND`    | File not found; an unexpected error; also click's usage error             (bad option value, malformed `--set`, invalid `--profile` name) |
+| 13   | `PERMISSION_DENIED` | Cannot write to target directory                                                                                                          |
+| 22   | `INVALID_ARGUMENT`  | Invalid CLI argument or section not found                                                                                                 |
+| 78   | `CONFIG_ERROR`      | Configuration missing, not loadable or invalid                                                                                            |
+| 110  | `TIMEOUT`           | Operation timed out                                                                                                                       |
+| 130  | `SIGNAL_INT`        | Interrupted (SIGINT/Ctrl+C)                                                                                                               |
+| 141  | `BROKEN_PIPE`       | Output pipe closed                                                                                                                        |
+| 143  | `SIGNAL_TERM`       | Terminated (SIGTERM)                                                                                                                      |
 
 ---
 

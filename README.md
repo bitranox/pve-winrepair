@@ -360,7 +360,7 @@ Exit codes of `repair` and `apply`:
 |------|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | 0    | `repair`: STATE=DONE-OK or STAGED; `apply`: VERIFIED                                                                                               |
 | 1    | Refused: a check said no, or the run ended STATE=DONE-FAIL, WORKER_GONE or TIMEOUT                                                                 |
-| 2    | Internal error (the node and the guest tool disagree); also a usage error on the command line                                                      |
+| 2    | Internal error (the node and the guest tool disagree, or an unexpected error); also a usage error on the command line                              |
 | 78   | The configuration does not load, a setting is invalid or a section unknown; one `Error: <section>.<key>: ...` or `Error: <section>: ...` line each |
 
 The `config` commands have their own codes (22 for an unknown `--section`, 13 when `config-deploy`
